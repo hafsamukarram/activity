@@ -1,0 +1,184 @@
+#include<stdio.h>
+#include<string.h>
+int main(){
+	char username[50];
+	char password[50];
+	printf("enter user name:");
+	scanf("%s",&username);
+	printf("enter password:");
+	scanf("%s",&password);
+	int valid=1;
+	
+	if(strlen(password)<8){
+		valid=0;
+	}
+	if(!strchr(password,'@')&&!strchr(password,'#')){
+		valid=0;
+	}
+	if(strcmp(username,password)==0){
+		valid=0;
+	}
+	if(valid){
+		printf("password is secure");
+	}else{
+		printf("password is unsecure");
+	}
+	return 0;
+}
+
+
+#include<stdio.h>
+#include<string.h>
+
+int main(){
+	char firstName[30],lastName[30],nickname[30];
+	printf("enter first name:");
+	scanf("%s",&firstName);
+	printf("enter last name:");
+	scanf("%s",&lastName);
+	
+	printf("hello %s %s\n",firstName,lastName);
+	if(strstr(lastName)!=0){
+		printf("VIP\n");
+	}
+	lastname=lastName+strlen(lastName)-3;
+	printf("%s",strcat(firstName,lastname));
+	return 0;
+    
+}
+
+
+
+
+
+#include<stdio.h>
+#include<string.h>
+int maiN(){
+	char grid[3][5]={{'C','A','T','S','\0'},{'D','O','G','S','\0'},{'B','I','R','D','\0'}};
+	char word[10];
+	char firstCol[10];
+	int count=0;
+	printf("enter word to search in first row:");
+	scanf("%s",&word);
+	if(strstr(grid[0],word)){
+		printf("word found in first row\n");
+	}else {
+		printf("word not found\n");
+	}
+	char ch;
+	printf("enter a character to count:\n");
+	scanf("%c",&ch);
+	int i;
+	int j;
+	for(i=0;i<3;i++){
+		for(j=0;grid[i][j]!='\0';j++){
+			if(grid[i][j]==ch){
+				count++;
+			}
+		}
+    }
+	for(i=0;i<3;i++)
+		firstCol[i]=grid[1][0];
+		firstCol[3]='\0';
+	printf("first column word %s",firstCol);
+	return 0;
+	}
+
+
+
+
+
+
+
+  #include<stdio.h>
+#include<string.h>
+
+int main(){
+	int grade[5][4];
+	float avg[5];
+	int count=0;
+	
+	printf("enter grades for 5 students:");
+	int i,j;
+	for(i=0;i<5;i++){
+		printf("student %d:\n",i+1);
+		for(j=0;j<4;j++){
+			scanf("%d",&grades[i][j]);
+		}
+	}
+	printf("grade table:\n");
+	printf("student\tsub1\tsub2\tsub3\t");
+	int i,j;
+	for(i=0;i<5;i++){
+		float sum=0;
+		printf("%d\t",i+1);
+		for(j=0;j<4;j++){
+			printf("%d\t",grades[i][j]);
+			sum+=grades[i][j];
+		}
+	}
+	avg[i]=sum/4;
+	if (grades[i][3]>80){
+		count++;
+	}
+	printf("average per student:");
+	int i;
+	for(i=0;i<5;i++){
+		printf("student %d:%.2f",i+1,avg[i])
+	}printf("student above 80 %d",count);
+	return 0;
+}
+
+
+
+
+
+
+
+#include <stdio.h>
+
+#define SIZE1 5
+ #define ROW 3 
+ #define COL 3
+
+void displayReverse(int *arr) {
+ printf("1D Array in reverse: "); 
+ for (int i = SIZE1 - 1; i >= 0; i--) 
+ printf("%d ", *(arr + i)); printf("\n"); }
+
+int sum1D(int *arr) { 
+int sum = 0;
+ for (int i = 0; i < SIZE1; i++) 
+ sum += *(arr + i); return sum; }
+
+int max2D(int (*arr)[COL]) {
+ int max = arr[0][0];
+  for (int i = 0; i < ROW; i++)
+   for (int j = 0; j < COL; j++)
+    if (arr[i][j] > max) max = arr[i][j];
+	 return max; }
+
+void display2D(int (*arr)[COL])
+ { printf("2D Array:\n"); 
+ for (int i = 0; i < ROW; i++) {
+  for(int j = 0; j < COL; j++)
+   printf("%d ", arr[i][j]); printf("\n"); } }
+
+int main() { int arr1D[SIZE1]; int arr2D[ROW][COL];
+
+printf("Enter 5 integers for 1D array:\n");
+for (int i = 0; i < SIZE1; i++)
+    scanf("%d", arr1D + i);
+
+printf("Enter 9 integers for 3x3 2D array:\n");
+for (int i = 0; i < ROW; i++)
+    for (int j = 0; j < COL; j++)
+        scanf("%d", &arr2D[i][j]);
+
+displayReverse(arr1D);
+display2D(arr2D);
+
+printf("Sum of 1D array = %d\n", sum1D(arr1D));
+printf("Maximum value in 2D array = %d\n", max2D(arr2D));
+
+return 0;
